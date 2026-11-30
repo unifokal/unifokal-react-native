@@ -1,6 +1,6 @@
 {
   "name": "unifokal-react-native",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "SDK oficial da UNIFOKAL para React Native: abre a verificacao no navegador do sistema pelo link hospedado ou pela handoff_url, reconhece a volta pelo deep link do return_url e le o canal unifokal:state/unifokal:done de quem hospeda o widget numa WebView. Zero dependencias. Nunca ve sk_.",
   "keywords": [
     "unifokal",

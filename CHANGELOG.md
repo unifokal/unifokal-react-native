@@ -9,6 +9,8 @@ para a versao nova, com a data, e a tag da versao dispara a publicacao.
 
 ## Nao publicado
 
+## 0.8.0 - 2026-11-30
+
 - Autolinking do modulo nativo da captura atestada: `react-native.config.cjs` e o pod
   `unifokal-react-native` ligam o `UnifokalAttestation` no `npm install` mais `pod install`, sem passo manual.
 - `nativeAttestationPort(NativeModules.UnifokalAttestation, Platform.OS)` monta a porta nativa e recusa com
