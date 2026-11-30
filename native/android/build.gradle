@@ -1,0 +1,34 @@
+// Modulo Android da captura atestada. A unica dependencia nova e a biblioteca oficial do
+// Play Integrity, na versao da doc oficial `setup` lida em 2026-11-05.
+//
+// O aplicativo inclui este projeto pelo autolinking (react-native.config.cjs, `sourceDir: ./native/android`). O plugin
+// do Kotlin e o `react-android` vem do classpath e dos repositorios do aplicativo React Native, como em todo modulo de
+// biblioteca; compileSdk e minSdk seguem o `rootProject.ext` do aplicativo quando ele declara.
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+def safeExtGet(prop, fallback) {
+    rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+android {
+    namespace 'com.unifokal.attestation'
+    compileSdk safeExtGet('compileSdkVersion', 35)
+    defaultConfig {
+        // Piso do Play Integrity e do React Native atual (minSdk 23 na doc do RN 0.76 ou mais).
+        minSdk safeExtGet('minSdkVersion', 23)
+    }
+    // JDK 17: o que o React Native 0.73 ou mais exige no build Android.
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'com.facebook.react:react-android'
+    implementation 'com.google.android.play:integrity:1.6.0'
+}

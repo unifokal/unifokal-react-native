@@ -1,0 +1,55 @@
+{
+  "name": "unifokal-react-native",
+  "version": "0.7.0",
+  "description": "SDK oficial da UNIFOKAL para React Native: abre a verificacao no navegador do sistema pelo link hospedado ou pela handoff_url, reconhece a volta pelo deep link do return_url e le o canal unifokal:state/unifokal:done de quem hospeda o widget numa WebView. Zero dependencias. Nunca ve sk_.",
+  "keywords": [
+    "unifokal",
+    "react-native",
+    "kyc",
+    "verificacao de identidade",
+    "sdk"
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://docs.unifokal.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/idsaas-com-br/unifokal-react-native.git"
+  },
+  "bugs": {
+    "url": "https://github.com/idsaas-com-br/unifokal-react-native/issues"
+  },
+  "type": "module",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/index.js",
+  "react-native": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/cjs/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "native",
+    "unifokal-react-native.podspec",
+    "react-native.config.cjs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build:dist": "tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --platform=neutral --format=esm --target=es2020 --outfile=dist/index.js && esbuild src/index.ts --bundle --platform=neutral --format=cjs --target=es2020 --outfile=dist/cjs/index.cjs",
+    "build": "npm run build:dist"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "comment": "Sem dependencia de runtime. `npm run build` usa o tsc e o esbuild do PATH (o workflow de publicacao instala as versoes fixas de .github/tools/sdk-publish por npm ci)."
+}

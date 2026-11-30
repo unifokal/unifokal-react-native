@@ -1,0 +1,55 @@
+# Publica unifokal-react-native por tag v*, com publicacao confiavel (OIDC): sem token de longa vida e com atestado.
+name: publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '26.13.1'
+  NPM_VERSION: '12.2.2'
+
+jobs:
+  npm-react-native:
+    if: github.repository == 'idsaas-com-br/unifokal-react-native' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: 'https://registry.npmjs.org'
+      - name: Ferramental por lock com hash (npm, tsc, esbuild e @types/node)
+        working-directory: .github/tools/sdk-publish
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          echo "${PWD}/node_modules/.bin" >> "${GITHUB_PATH}"
+      - name: npm do lock em primeiro lugar no PATH
+        run: test "$(npm --version)" = "${NPM_VERSION}" && npm --version
+      - name: Versao da tag igual a do manifesto
+        if: startsWith(github.ref, 'refs/tags/')
+        run: node scripts/check-publication.mjs version "${GITHUB_REF_NAME#v}" package.json
+      - name: Historico com a entrada da versao
+        run: node scripts/check-publication.mjs changelog "$(node -p "require('./package.json').version")" CHANGELOG.md
+      - name: Build (tsc e esbuild do lock)
+        run: |
+          ln -s .github/tools/sdk-publish/node_modules node_modules
+          npm run build:dist
+      - name: Conteudo do tarball (so o que o pacote publica, conferido por check-publication.mjs)
+        run: npm pack --dry-run --json > "${RUNNER_TEMP}/pack.json" && node scripts/check-publication.mjs pack "${RUNNER_TEMP}/pack.json"
+      - name: Publicar (publicacao confiavel, proveniencia automatica)
+        run: npm publish

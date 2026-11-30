@@ -1,0 +1,13 @@
+{
+  "name": "sdk-publish-toolchain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Toolchain of the publish workflow for the npm SDKs, installed by npm ci from the lockfile (sha512 integrity per package): npm for trusted publishing, plus tsc, esbuild and @types/node for build:dist.",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "esbuild": "0.28.2",
+    "npm": "12.2.2",
+    "typescript": "6.0.3"
+  }
+}
