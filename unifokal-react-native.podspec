@@ -17,7 +17,7 @@ Pod::Spec.new do |s|
   s.license      = { :type => package["license"], :file => "LICENSE" }
   s.author       = "UNIFOKAL"
   s.platforms    = { :ios => "14.0" }
-  s.source       = { :git => "https://github.com/idsaas-com-br/unifokal-react-native.git", :tag => "v#{s.version}" }
+  s.source       = { :git => "https://github.com/unifokal/unifokal-react-native.git", :tag => "v#{s.version}" }
   s.source_files = "native/ios/**/*.{h,m,mm,swift}"
   s.frameworks   = "DeviceCheck", "CryptoKit", "Security"
   s.swift_version = "5.9"

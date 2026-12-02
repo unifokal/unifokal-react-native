@@ -6857,6 +6857,144 @@
         }
       }
     },
+    "/api-keys/self/revoke": {
+      "post": {
+        "operationId": "selfRevokeApiKey",
+        "summary": "Revoga a própria chave secreta apresentada, sem login no painel",
+        "description": "Revoga na hora, e para sempre, a chave secreta enviada no Authorization. Serve a quem encontrou uma chave vazada e não tem acesso ao painel. Os owners e admins recebem um e-mail. Repetir é seguro: chave desconhecida e chave já revogada recebem a mesma resposta. A lista de IPs da chave não se aplica a esta rota.",
+        "security": [
+          {
+            "secretKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "confirm": {
+                    "type": "string",
+                    "enum": [
+                      "revoke_this_key"
+                    ]
+                  }
+                },
+                "required": [
+                  "confirm"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A chave não vale mais.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiKeySelfRevocation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error, invalid_json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "enum": [
+                            "validation_error",
+                            "invalid_json"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "invalid_api_key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "enum": [
+                            "invalid_api_key"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "payload_too_large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "enum": [
+                            "payload_too_large"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "enum": [
+                            "rate_limited"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/credit-portfolio-decisions": {
       "get": {
         "operationId": "listCreditPortfolioDecisions",
@@ -19517,6 +19655,20 @@
           "confirmed_at": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "ApiKeySelfRevocation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revoked"
+        ],
+        "properties": {
+          "revoked": {
+            "type": "boolean",
+            "const": true,
+            "description": "A chave apresentada não vale mais. A resposta é a mesma para chave desconhecida ou já revogada."
           }
         }
       },
